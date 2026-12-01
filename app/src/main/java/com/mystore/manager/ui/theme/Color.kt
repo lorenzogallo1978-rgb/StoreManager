@@ -1,0 +1,18 @@
+package com.mystore.manager.ui.theme
+import androidx.compose.ui.graphics.Color
+val Teal900 = Color(0xFF004D40)
+val Teal700 = Color(0xFF00695C)
+val Teal200 = Color(0xFF80CBC4)
+val Teal50 = Color(0xFFE0F2F1)
+val Amber700 = Color(0xFFFFA000)
+val Amber100 = Color(0xFFFFECB3)
+val Slate600 = Color(0xFF546E7A)
+val Slate100 = Color(0xFFECEFF1)
+val LightBackground = Color(0xFFF7F9F9)
+val LightSurface = Color(0xFFFFFFFF)
+val DarkBackground = Color(0xFF101414)
+val DarkSurface = Color(0xFF1A2020)
+val ProfitGreen = Color(0xFF2E7D32)
+val LossRed = Color(0xFFC62828)
+val DebtOrange = Color(0xFFEF6C00)
+val InfoBlue = Color(0xFF1565C0)
