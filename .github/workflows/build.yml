@@ -1,1 +1,75 @@
+name: Android CI - بناء APK
 
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build Debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: 1) جلب الكود
+        uses: actions/checkout@v4
+
+      - name: 2) تثبيت JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: 3) تثبيت Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: 4) توليد Wrapper إن مفقود
+        id: wrapper
+        run: |
+          if [ ! -f gradle/wrapper/gradle-wrapper.jar ]; then
+            echo "⚠️ gradle-wrapper.jar مفقود - توليده تلقائياً"
+            TMP_DIR="$(mktemp -d)"
+            (
+              cd "$TMP_DIR"
+              touch settings.gradle
+              gradle wrapper --gradle-version 8.9 --distribution-type bin --no-daemon
+            )
+            mkdir -p gradle/wrapper
+            cp "$TMP_DIR/gradle/wrapper/gradle-wrapper.jar" gradle/wrapper/gradle-wrapper.jar
+            cp "$TMP_DIR/gradlew" ./gradlew
+            cp "$TMP_DIR/gradlew.bat" ./gradlew.bat
+            echo "generated=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "✅ gradle-wrapper.jar موجود"
+            echo "generated=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 5) إصلاح الصلاحيات
+        run: |
+          sed -i 's/\r$//' gradlew
+          chmod +x ./gradlew
+
+      - name: 6) بناء APK
+        run: ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: 7) رفع APK كـ Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: StoreManager-debug-apk-${{ github.run_number }}
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 30
