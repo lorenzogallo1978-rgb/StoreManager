@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">إدارة المحل</string>
+    <string name="build_check_message">خط البناء على GitHub يعمل بنجاح ✅\nالمرحلة 0 مكتملة</string>
+    <string name="version_label">الإصدار: %1$s</string>
+    <string name="font_label">الخط: %1$s</string>
+    <string name="font_default">الخط الافتراضي للنظام</string>
+    <string name="channel_debts_name">تذكيرات الديون</string>
+    <string name="channel_debts_desc">تنبيهات مواعيد استحقاق الديون والمتأخرات</string>
+    <string name="channel_stock_name">تنبيهات المخزون</string>
+    <string name="channel_stock_desc">تنبيهات المنتجات الناقصة والقريبة من النفاد</string>
+    <string name="channel_backup_name">النسخ الاحتياطي</string>
+    <string name="channel_backup_desc">إشعارات نجاح أو فشل النسخ الاحتياطي التلقائي</string>
+</resources>
