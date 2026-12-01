@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand_primary">#FF00695C</color>
+    <color name="brand_primary_dark">#FF004D40</color>
+    <color name="brand_accent">#FFFFA000</color>
+    <color name="background_light">#FFF7F9F9</color>
+    <color name="background_dark">#FF101414</color>
+    <color name="splash_background_light">#FFE0F2F1</color>
+    <color name="splash_background_dark">#FF101414</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+</resources>
