@@ -1,4 +1,3 @@
-// FILE: app/src/main/java/com/mystore/manager/domain/usecase/GetProfitAndLossUseCase.kt
 package com.mystore.manager.domain.usecase
 
 import com.mystore.manager.data.local.AppDatabase
@@ -8,13 +7,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import javax.inject.Inject
 
-/**
- * حساب الأرباح والخسائر لفترة محددة:
- * - صافي المبيعات = إجمالي المبيعات - مرتجعات المبيعات
- * - تكلفة البضاعة المباعة = تكلفة فواتير البيع - تكلفة المرتجعات
- * - الربح الإجمالي = صافي المبيعات - تكلفة البضاعة المباعة
- * - صافي الربح = الربح الإجمالي - المصروفات + المدخولات الأخرى
- */
 class GetProfitAndLossUseCase @Inject constructor(
     db: AppDatabase
 ) {
