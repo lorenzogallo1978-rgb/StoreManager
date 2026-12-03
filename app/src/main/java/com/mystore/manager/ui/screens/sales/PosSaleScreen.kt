@@ -1,3 +1,5 @@
+package com.mystore.manager.ui.screens.sales
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -35,7 +37,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -61,6 +62,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mystore.manager.core.util.DateUtils
 import com.mystore.manager.core.util.MoneyUtils
 import com.mystore.manager.core.util.QuantityUtils
+import com.mystore.manager.data.local.entity.CashAccountEntity
 import com.mystore.manager.data.local.entity.CustomerEntity
 import com.mystore.manager.data.local.entity.PaymentType
 import com.mystore.manager.domain.model.SaleCartItem
@@ -72,6 +74,7 @@ import com.mystore.manager.ui.components.StoreTopBar
 import com.mystore.manager.ui.theme.DebtOrange
 import com.mystore.manager.ui.theme.LossRed
 import com.mystore.manager.ui.theme.ProfitGreen
+import com.mystore.manager.ui.viewmodel.SalesUiState
 import com.mystore.manager.ui.viewmodel.SalesViewModel
 
 @Composable
@@ -141,7 +144,6 @@ fun PosSaleScreen(
                 .fillMaxSize()
                 .padding(padding)
         ) {
-            // اختيار العميل
             Surface(
                 tonalElevation = 1.dp,
                 modifier = Modifier
@@ -175,7 +177,6 @@ fun PosSaleScreen(
                 }
             }
 
-            // البحث وإضافة الأصناف
             SearchBarField(
                 query = searchQuery,
                 onQueryChange = { q ->
@@ -191,7 +192,6 @@ fun PosSaleScreen(
                 }
             )
 
-            // نتائج البحث المنسدلة
             if (searchQuery.isNotBlank() && state.searchResults.isNotEmpty()) {
                 Card(
                     modifier = Modifier
@@ -236,7 +236,6 @@ fun PosSaleScreen(
                 }
             }
 
-            // السلة
             if (state.items.isEmpty()) {
                 EmptyStateView(
                     icon = Icons.Filled.PointOfSale,
@@ -279,7 +278,6 @@ fun PosSaleScreen(
                 }
             }
 
-            // شريط الإجمالي وزر إتمام البيع
             Surface(tonalElevation = 4.dp, shadowElevation = 6.dp) {
                 Row(
                     modifier = Modifier
@@ -522,8 +520,8 @@ private fun EditSaleItemDialog(
 
 @Composable
 private fun SaleCheckoutDialog(
-    state: com.mystore.manager.ui.viewmodel.SalesUiState,
-    cashAccounts: List<com.mystore.manager.data.local.entity.CashAccountEntity>,
+    state: SalesUiState,
+    cashAccounts: List<CashAccountEntity>,
     currencySymbol: String,
     onDiscountChange: (Boolean, Double) -> Unit,
     onTaxToggle: (Boolean) -> Unit,
