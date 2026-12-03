@@ -26,13 +26,6 @@ import java.io.FileOutputStream
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/**
- * مولّد ملفات PDF الأصلي من أندرويد (PdfDocument + StaticLayout لدعم العربية RTL بالكامل).
- * القوالب المدعومة:
- *  - A4 (595 × 842 نقطة) للفواتير وكشوف الحساب الاحترافية.
- *  - إيصال حراري 80mm (226 نقطة عرض).
- *  - إيصال حراري 58mm (164 نقطة عرض).
- */
 @Singleton
 class PdfGenerator @Inject constructor(
     @ApplicationContext private val context: Context
@@ -86,8 +79,6 @@ class PdfGenerator @Inject constructor(
         }
     }
 
-    // ==================== 1) فاتورة A4 ====================
-
     private fun buildA4Invoice(data: PrintableInvoiceData, settings: AppSettings): File {
         val pageWidth = 595
         val pageHeight = 842
@@ -123,7 +114,6 @@ class PdfGenerator @Inject constructor(
             style = Paint.Style.FILL
         }
 
-        // الترويسة: شعار + بيانات المحل
         val logo = loadLogoBitmap(settings.storeLogoPath)
         val qr = InvoiceTemplates.generateQrBitmap(data.qrContent, 110)
 
@@ -151,12 +141,10 @@ class PdfGenerator @Inject constructor(
         canvas.drawLine(margin, y, pageWidth - margin, y, linePaint)
         y += 10f
 
-        // شريط عنوان الفاتورة
         canvas.drawRect(margin, y, pageWidth - margin, y + 28f, boxBgPaint)
         drawRtlText(canvas, "${data.title} — ${data.invoiceNumber}", titlePaint, margin, y + 4f, contentWidth, Layout.Alignment.ALIGN_CENTER)
         y += 36f
 
-        // معلومات العميل والتاريخ
         val halfW = (contentWidth / 2) - 8
         val yLeft = drawRtlText(
             canvas,
@@ -174,7 +162,6 @@ class PdfGenerator @Inject constructor(
         val yRight = drawRtlText(canvas, dateText, normalPaint, margin, y, halfW)
         y += maxOf(yLeft, yRight) + 12f
 
-        // ترويسة جدول الأصناف (من اليمين لليسار)
         val colNameW = (contentWidth * 0.40f).toInt()
         val colQtyW = (contentWidth * 0.18f).toInt()
         val colPriceW = (contentWidth * 0.20f).toInt()
@@ -219,7 +206,6 @@ class PdfGenerator @Inject constructor(
         if (y > pageHeight - 160f) newPage()
         y += 8f
 
-        // ملخص المبالغ
         val summaryW = 240
         val summaryX = margin
         fun drawSummaryRow(label: String, amountStr: String, bold: Boolean = false) {
@@ -255,10 +241,8 @@ class PdfGenerator @Inject constructor(
         val outFile = File(pdfDir, "invoice_${safeNum}_${System.currentTimeMillis()}.pdf")
         FileOutputStream(outFile).use { document.writeTo(it) }
         document.close()
-        outFile
+        return outFile
     }
-
-    // ==================== 2) إيصال حراري 58mm / 80mm ====================
 
     private fun buildThermalInvoice(data: PrintableInvoiceData, settings: AppSettings, widthPt: Int): File {
         val margin = 8f
@@ -273,7 +257,6 @@ class PdfGenerator @Inject constructor(
         val smallPaint = makeTextPaint(baseTypeface, 7f * scale, Color.DKGRAY, bold = false)
         val dashPaint = Paint().apply { color = Color.BLACK; strokeWidth = 0.8f }
 
-        // حساب الارتفاع المطلوب مسبقاً عبر رسم تجريبي أو تقدير دقيق
         val estimatedHeight = (240 + data.lines.size * 34 + if (data.qrContent.isNotBlank()) 90 else 0).coerceAtLeast(320)
         val document = PdfDocument()
         val page = document.startPage(PdfDocument.PageInfo.Builder(widthPt, estimatedHeight, 1).create())
@@ -344,10 +327,8 @@ class PdfGenerator @Inject constructor(
         val outFile = File(pdfDir, "receipt_${safeNum}_${System.currentTimeMillis()}.pdf")
         FileOutputStream(outFile).use { document.writeTo(it) }
         document.close()
-        outFile
+        return outFile
     }
-
-    // ==================== 3) كشف حساب A4 ====================
 
     private fun buildA4Statement(
         statement: PartyStatement,
@@ -442,10 +423,8 @@ class PdfGenerator @Inject constructor(
         val outFile = File(pdfDir, "statement_${statement.partyId}_${System.currentTimeMillis()}.pdf")
         FileOutputStream(outFile).use { document.writeTo(it) }
         document.close()
-        outFile
+        return outFile
     }
-
-    // ==================== أدوات الرسم RTL ====================
 
     private fun makeTextPaint(typeface: Typeface, sizePt: Float, color: Int, bold: Boolean): TextPaint {
         return TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
