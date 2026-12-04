@@ -1,4 +1,3 @@
-// FILE: app/src/test/java/com/mystore/manager/PhoneAndPinTest.kt
 package com.mystore.manager
 
 import com.mystore.manager.core.util.PhoneUtils
