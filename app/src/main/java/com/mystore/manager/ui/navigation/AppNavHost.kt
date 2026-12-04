@@ -45,6 +45,7 @@ import com.mystore.manager.ui.components.BluetoothPrinterDialog
 import com.mystore.manager.ui.components.DebtReminderMessageDialog
 import com.mystore.manager.ui.components.PdfFormatPickerDialog
 import com.mystore.manager.ui.components.SendInvoiceOptionsDialog
+import com.mystore.manager.ui.screens.backup.BackupScreen
 import com.mystore.manager.ui.screens.cash.CashAndExpensesScreen
 import com.mystore.manager.ui.screens.dashboard.DashboardScreen
 import com.mystore.manager.ui.screens.debts.DebtsScreen
@@ -61,6 +62,7 @@ import com.mystore.manager.ui.screens.reports.ReportsScreen
 import com.mystore.manager.ui.screens.sales.PosSaleScreen
 import com.mystore.manager.ui.screens.scanner.BarcodeScannerScreen
 import com.mystore.manager.ui.screens.settings.AuditLogScreen
+import com.mystore.manager.ui.screens.settings.SecuritySettingsScreen
 import com.mystore.manager.ui.screens.settings.SettingsScreen
 import com.mystore.manager.ui.viewmodel.DocumentActionsViewModel
 import com.mystore.manager.ui.viewmodel.SettingsViewModel
@@ -363,8 +365,18 @@ fun AppNavHost(
                 composable(Routes.SETTINGS) {
                     SettingsScreen(
                         onOpenAuditLog = { navController.navigate(Routes.AUDIT_LOG) },
+                        onOpenSecuritySettings = { navController.navigate(Routes.SECURITY_SETTINGS) },
+                        onOpenBackup = { navController.navigate(Routes.BACKUP) },
                         onBack = { navController.popBackStack() }
                     )
+                }
+
+                composable(Routes.SECURITY_SETTINGS) {
+                    SecuritySettingsScreen(onBack = { navController.popBackStack() })
+                }
+
+                composable(Routes.BACKUP) {
+                    BackupScreen(onBack = { navController.popBackStack() })
                 }
 
                 composable(Routes.AUDIT_LOG) {
