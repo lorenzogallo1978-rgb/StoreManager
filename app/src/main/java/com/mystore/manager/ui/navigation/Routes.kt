@@ -30,5 +30,7 @@ object Routes {
     const val CASH_AND_EXPENSES = "cash_and_expenses"
     const val REPORTS = "reports"
     const val SETTINGS = "settings"
+    const val SECURITY_SETTINGS = "security_settings"
+    const val BACKUP = "backup"
     const val AUDIT_LOG = "audit_log"
 }
