@@ -16,6 +16,7 @@ import androidx.compose.material.icons.filled.AccountBalanceWallet
 import androidx.compose.material.icons.filled.AddShoppingCart
 import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.material.icons.filled.ArrowUpward
+import androidx.compose.material.icons.filled.Assessment
 import androidx.compose.material.icons.filled.AttachMoney
 import androidx.compose.material.icons.filled.Inventory
 import androidx.compose.material.icons.filled.Payments
@@ -65,6 +66,7 @@ fun DashboardScreen(
     onNavigateToLowStock: () -> Unit,
     onNavigateToCustomers: () -> Unit,
     onNavigateToSuppliers: () -> Unit,
+    onNavigateToReports: () -> Unit = {},
     onNavigateToSettings: () -> Unit,
     viewModel: DashboardViewModel = hiltViewModel()
 ) {
@@ -78,6 +80,9 @@ fun DashboardScreen(
             StoreTopBar(
                 title = settings.storeName,
                 actions = {
+                    IconButton(onClick = onNavigateToReports) {
+                        Icon(Icons.Filled.Assessment, contentDescription = "التقارير والأرباح")
+                    }
                     IconButton(onClick = onNavigateToSettings) {
                         Icon(Icons.Filled.Settings, contentDescription = "الإعدادات")
                     }
@@ -93,7 +98,6 @@ fun DashboardScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            // اختصارات سريعة
             Text(
                 text = "عمليات سريعة",
                 style = MaterialTheme.typography.titleSmall,
@@ -138,9 +142,16 @@ fun DashboardScreen(
                 )
             }
 
+            QuickActionButton(
+                icon = Icons.Filled.Assessment,
+                label = "التقارير والأرباح والميزانية",
+                color = ProfitGreen,
+                onClick = onNavigateToReports,
+                modifier = Modifier.fillMaxWidth()
+            )
+
             Spacer(modifier = Modifier.height(4.dp))
 
-            // مؤشرات اليوم
             Text(
                 text = "ملخص اليوم والأرصدة",
                 style = MaterialTheme.typography.titleSmall,
@@ -164,6 +175,7 @@ fun DashboardScreen(
                     icon = Icons.Filled.TrendingUp,
                     accentColor = if (summary.todayNetProfit >= 0) ProfitGreen else LossRed,
                     subtitle = "الإجمالي: ${MoneyUtils.formatNumberOnly(summary.todayGrossProfit)}",
+                    onClick = onNavigateToReports,
                     modifier = Modifier.weight(1f)
                 )
             }
@@ -236,7 +248,6 @@ fun DashboardScreen(
                 )
             }
 
-            // اختصارات العملاء والموردين
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -257,11 +268,10 @@ fun DashboardScreen(
                 )
             }
 
-            // الرسم البياني لآخر 7 أيام
             val profitByDay = summary.last7DaysProfit.associate { it.day to it.total }
             val chartPoints = summary.last7DaysSales.map { d ->
                 ChartBarPoint(
-                    label = d.day.takeLast(5), // MM-dd
+                    label = d.day.takeLast(5),
                     primaryValue = d.total,
                     secondaryValue = profitByDay[d.day] ?: 0L
                 )
@@ -271,7 +281,6 @@ fun DashboardScreen(
                 points = chartPoints
             )
 
-            // آخر العمليات
             if (recentLogs.isNotEmpty()) {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
