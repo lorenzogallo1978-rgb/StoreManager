@@ -57,6 +57,7 @@ import com.mystore.manager.ui.screens.products.LowStockScreen
 import com.mystore.manager.ui.screens.products.ProductFormScreen
 import com.mystore.manager.ui.screens.products.ProductsScreen
 import com.mystore.manager.ui.screens.purchases.PurchaseCreateScreen
+import com.mystore.manager.ui.screens.reports.ReportsScreen
 import com.mystore.manager.ui.screens.sales.PosSaleScreen
 import com.mystore.manager.ui.screens.scanner.BarcodeScannerScreen
 import com.mystore.manager.ui.screens.settings.AuditLogScreen
@@ -99,7 +100,6 @@ fun AppNavHost(
     val pairedPrinters by docViewModel.pairedPrinters.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
 
-    // حالات الحوارات المشتركة لـ PDF وواتساب والبلوتوث
     var pdfTargetInvoice by remember { mutableStateOf<Pair<Long, InvoiceType>?>(null) }
     var whatsAppTargetInvoice by remember { mutableStateOf<Pair<Long, InvoiceType>?>(null) }
     var printTargetInvoice by remember { mutableStateOf<Pair<Long, InvoiceType>?>(null) }
@@ -162,6 +162,7 @@ fun AppNavHost(
                         onNavigateToLowStock = { navController.navigate(Routes.LOW_STOCK) },
                         onNavigateToCustomers = { navController.navigate(Routes.CUSTOMERS) },
                         onNavigateToSuppliers = { navController.navigate(Routes.SUPPLIERS) },
+                        onNavigateToReports = { navController.navigate(Routes.REPORTS) },
                         onNavigateToSettings = { navController.navigate(Routes.SETTINGS) }
                     )
                 }
@@ -352,6 +353,13 @@ fun AppNavHost(
                     )
                 }
 
+                composable(Routes.REPORTS) {
+                    ReportsScreen(
+                        currencySymbol = currency,
+                        onBack = { navController.popBackStack() }
+                    )
+                }
+
                 composable(Routes.SETTINGS) {
                     SettingsScreen(
                         onOpenAuditLog = { navController.navigate(Routes.AUDIT_LOG) },
@@ -369,8 +377,6 @@ fun AppNavHost(
             }
         }
     }
-
-    // ===== الحوارات المشتركة =====
 
     pdfTargetInvoice?.let { (invId, type) ->
         PdfFormatPickerDialog(
